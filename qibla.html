@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174c3b">
+  <title>Kihdih | القبلة</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/qibla.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">Kihdih</a>
+
+      <nav class="navbar" id="navbar">
+        <a href="index.html">الرئيسية</a>
+        <a href="quran.html">القرآن الكريم</a>
+        <a href="tilawat.html">تلاوات مشهورة</a>
+        <a href="bukhari.html">صحيح البخاري</a>
+        <a href="adhkar.html">الأذكار</a>
+        <a href="prayer.html">الصلاة</a>
+        <a href="qibla.html" class="active" aria-current="page">القبلة</a>
+        <a href="aya.html">آية لك</a>
+        <a href="competition.html">🏆 مسابقة</a>
+        <a href="habits.html">📿 عاداتي</a>
+      </nav>
+
+      <a href="quran.html" class="header-button">ابدأ القراءة</a>
+
+      <button class="menu-toggle" id="menu-toggle"
+        aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="qibla-page">
+    <section class="qibla-hero">
+      <div class="container">
+        <span class="qibla-eyebrow">🕋 اتجاه مكة المكرمة</span>
+        <h1>اتجاه القبلة</h1>
+        <p>حرّك هاتفك واتبع السهم للوصول إلى اتجاه القبلة.</p>
+      </div>
+    </section>
+
+    <section class="container qibla-content">
+      <div class="qibla-card">
+
+        <div class="qibla-compass-wrap">
+          <div class="qibla-compass" id="qibla-compass"
+               aria-label="بوصلة اتجاه القبلة">
+
+            <div class="compass-dial" id="compass-dial">
+              <span class="compass-label north">N</span>
+              <span class="compass-label east">E</span>
+              <span class="compass-label south">S</span>
+              <span class="compass-label west">W</span>
+              <div class="compass-ticks"></div>
+            </div>
+
+            <div class="qibla-needle" id="qibla-needle">
+              <div class="needle-tip"></div>
+              <div class="needle-tail"></div>
+            </div>
+
+            <div class="compass-center">🕋</div>
+          </div>
+        </div>
+
+        <div class="qibla-data">
+          <div class="qibla-indicator" id="qibla-indicator">
+            <span class="indicator-dot"></span>
+            <strong id="qibla-indicator-text">في انتظار البوصلة</strong>
+          </div>
+
+          <p class="qibla-status" id="qibla-status" role="status"
+             aria-live="polite">
+            اضغط على الزر لتحديد موقعك وتفعيل البوصلة.
+          </p>
+          <div class="sensor-state" id="qibla-sensor-state">
+  <span class="sensor-state-dot"></span>
+  <span id="qibla-sensor-text">Capteur en attente</span>
+</div>
+
+<p class="calibration-hint" id="qibla-calibration-hint" hidden>
+  إذا كانت البوصلة غير مستقرة، حرّك الهاتف برفق على شكل رقم 8 لمعايرتها.
+</p>
+
+          <button class="location-button qibla-start"
+                  id="qibla-start" type="button">
+            📍 تحديد موقعي
+          </button>
+
+          <button class="qibla-calibrate" id="qibla-calibrate"
+                  type="button" hidden>
+            تفعيل البوصلة
+          </button>
+        </div>
+
+      </div>
+
+      <div class="qibla-notice">
+        <strong>ملاحظة</strong>
+        <p>
+          للحصول على أفضل نتيجة، استعمل هاتفاً يدعم البوصلة،
+          وفعّل إذن الموقع والبوصلة. قد تتأثر الدقة بالأجهزة
+          المعدنية والمجالات المغناطيسية.
+        </p>
+        <p>
+          يجب فتح الموقع عبر HTTPS حتى تعمل خدمات الموقع والبوصلة.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Kihdih - موقع إسلامي</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/qibla.js"></script>
+</body>
+</html>

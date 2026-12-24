@@ -58,21 +58,26 @@
                 <a href="quran.html">
                     القرآن الكريم
                 </a>
+                <a href="prayer.html">
+                    الصلاة
+                </a>
+                <a href="qibla.html">
+    القبلة
+</a>
                 <a href="tilawat.html">
     تلاوات مشهورة
 </a>
+                <a href="adhkar.html">
+                    الأذكار
+                </a>
 
                 <a href="bukhari.html">
                     صحيح البخاري
                 </a>
 
-                <a href="adhkar.html">
-                    الأذكار
-                </a>
+                
 
-                <a href="prayer.html">
-                    الصلاة
-                </a>
+                
 
                 <a href="aya.html">
                     آية لك
@@ -85,7 +90,8 @@
                 <a href="habits.html">
                     📿 عاداتي
                 </a>
-                
+
+               
 
             </nav>
 
@@ -221,41 +227,7 @@
         </section>
 
 
-        <!-- ================= HABITS WIDGET ================= -->
-
-        <section class="home-section habits-widget-section">
-
-            <div class="container">
-
-                <div class="habits-widget-card">
-
-                    <div class="habits-widget-header">
-
-                        <div>
-                            <span class="habits-widget-label">📿 عاداتي اليوم</span>
-                            <h3 id="widget-progress-text">جاري التحميل...</h3>
-                        </div>
-
-                        <div class="habits-widget-streak">
-                            <strong id="widget-streak">0</strong>
-                            <span>🔥 يوم متتالي</span>
-                        </div>
-
-                    </div>
-
-                    <div class="habits-widget-bar-bg">
-                        <div id="widget-progress-bar" class="habits-widget-bar-fill" style="width: 0%;"></div>
-                    </div>
-
-                    <a href="habits.html" class="habits-widget-link">
-                        افتح متتبع العادات الكامل ←
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
+        
 
 
         <!-- ================= PRAYER ================= -->
@@ -318,6 +290,46 @@
             </div>
 
         </section>
+        <!-- ================= CONTINUE QURAN READING ================= -->
+
+<section
+    class="home-section"
+    id="continue-reading-section"
+    style="display: none;"
+>
+    <div class="container">
+
+        <a
+            href="quran.html"
+            id="continue-reading-button"
+            class="quick-card"
+        >
+
+            <div class="quick-icon">
+                📍
+            </div>
+
+            <div>
+
+                <h3>
+                    أكمل قراءة القرآن
+                </h3>
+
+                <p>
+                    <bdi id="continue-reading-info"></bdi>
+                    — الآية <bdi id="continue-reading-ayah"></bdi>
+                </p>
+
+            </div>
+
+            <span>
+                ←
+            </span>
+
+        </a>
+
+    </div>
+</section>
 
 
         <!-- ================= QUICK ACCESS ================= -->
@@ -497,6 +509,36 @@
                     </a>
 
 
+                    <!-- Qibla -->
+
+                    <a
+                        href="qibla.html"
+                        class="quick-card"
+                    >
+
+                        <div class="quick-icon">
+                            🧭
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                اتجاه القبلة
+                            </h3>
+
+                            <p>
+                                حدد اتجاه القبلة بدقة
+                            </p>
+
+                        </div>
+
+                        <span>
+                            ←
+                        </span>
+
+                    </a>
+
+
                     <!-- Competition -->
 
                     <a
@@ -625,6 +667,7 @@
     <script src="js/habits.js"></script>
     <script src="js/home.js"></script>
     <script src="js/menu.js"></script>
+    <script src="js/notifications.js"></script>
 
     <script>
 

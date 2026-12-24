@@ -1,0 +1,389 @@
+.qibla-page {
+  min-height: calc(100vh - 160px);
+  background: var(--background);
+  padding-bottom: 70px;
+}
+
+.qibla-hero {
+  padding: 54px 0 42px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), #173f32);
+  color: #fff;
+}
+
+.qibla-eyebrow {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-bottom: 12px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.12);
+  color: #e5eee9;
+  font-size: 14px;
+}
+
+.qibla-hero h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  margin-bottom: 8px;
+}
+
+.qibla-hero p {
+  color: #e1ebe6;
+  font-size: 16px;
+}
+
+.qibla-content {
+  max-width: 850px;
+  margin: 38px auto 0;
+}
+
+.qibla-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 35px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.qibla-compass-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.qibla-compass {
+  --compass-color: var(--secondary);
+
+  width: min(290px, 70vw);
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  border: 10px solid #e9eee9;
+  background: radial-gradient(
+    circle,
+    #fff 0 57%,
+    #f3f6f2 57% 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px #dce5de,
+    0 12px 30px rgba(23,76,59,.10);
+
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.qibla-compass::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #dce5de;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.compass-dial {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: transform .12s linear;
+  will-change: transform;
+}
+
+.compass-label {
+  position: absolute;
+  z-index: 2;
+  color: #53645a;
+  font: 700 14px Arial, sans-serif;
+}
+
+.compass-label.north {
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b34a3c;
+}
+
+.compass-label.south {
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.compass-label.east {
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.compass-label.west {
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.compass-ticks {
+  position: absolute;
+  inset: 25px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #9aaba0 0deg 1deg,
+    transparent 1deg 15deg
+  );
+  mask: radial-gradient(
+    transparent 0 87%,
+    #000 88% 91%,
+    transparent 92%
+  );
+}
+
+.qibla-needle {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  transform: rotate(0deg);
+  transition: transform .12s linear;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.needle-tip {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 50%;
+  top: 17%;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 78px solid var(--compass-color);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.15));
+  transition: border-bottom-color .3s;
+}
+
+.needle-tail {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 55px solid #9aa79e;
+}
+
+.compass-center {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.15);
+  transition: background .3s;
+}
+
+/* حالة الوصول إلى اتجاه القبلة */
+.qibla-compass.aligned {
+  --compass-color: #16a34a;
+  border-color: #22c55e;
+  box-shadow:
+    inset 0 0 0 1px #bbf7d0,
+    0 0 0 5px rgba(34,197,94,.10),
+    0 12px 30px rgba(34,197,94,.16);
+}
+
+.qibla-compass.aligned .compass-center {
+  background: #16a34a;
+}
+
+.qibla-data {
+  text-align: center;
+}
+
+.qibla-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f2f5f2;
+  color: #53645a;
+  transition: background .3s, color .3s;
+}
+
+.indicator-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+
+.qibla-indicator.aligned {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.qibla-indicator.aligned .indicator-dot {
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22,163,74,.13);
+}
+
+.qibla-status {
+  min-height: 55px;
+  margin: 18px 0 14px;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.qibla-start {
+  margin-bottom: 10px;
+}
+
+.qibla-calibrate {
+  display: block;
+  margin: 4px auto;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f4f7f4;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qibla-calibrate[hidden] {
+  display: none;
+}
+
+.qibla-start:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.qibla-notice {
+  margin-top: 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--secondary);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.qibla-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--primary);
+}
+
+.qibla-notice p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .qibla-hero {
+    padding: 40px 0 32px;
+  }
+
+  .qibla-content {
+    margin-top: 22px;
+  }
+
+  .qibla-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 16px;
+  }
+
+  .qibla-compass {
+    width: min(270px, 72vw);
+  }
+}
+/* État du capteur */
+.sensor-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.sensor-state-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9ca3af;
+  flex-shrink: 0;
+}
+
+.sensor-state.ready .sensor-state-dot {
+  background: #16a34a;
+}
+
+.sensor-state.unstable .sensor-state-dot {
+  background: #e5a323;
+}
+
+.sensor-state.unavailable .sensor-state-dot {
+  background: #dc5555;
+}
+
+.calibration-hint {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff7e6;
+  color: #8a5a12;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.calibration-hint[hidden] {
+  display: none;
+}
+
+/* Transitions plus douces */
+.qibla-compass {
+  transition:
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.qibla-compass.aligned .needle-tip {
+  filter: drop-shadow(0 2px 4px rgba(22, 163, 74, .25));
+}
+
+.qibla-indicator {
+  transition:
+    background .35s ease,
+    color .35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qibla-compass,
+  .qibla-indicator,
+  .needle-tip,
+  .compass-dial,
+  .qibla-needle {
+    transition: none !important;
+  }
+}

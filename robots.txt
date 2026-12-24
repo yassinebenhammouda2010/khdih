@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kihdih.netlify.app/sitemap.xml

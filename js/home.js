@@ -365,3 +365,92 @@ function requestHomeLocation() {
 
 
 requestHomeLocation();
+
+
+// ========================================
+// CONTINUER LA LECTURE DU CORAN
+// ========================================
+
+function showContinueReading() {
+
+    const section =
+        document.getElementById("continue-reading-section");
+
+    const info =
+        document.getElementById("continue-reading-info");
+
+    const button =
+        document.getElementById("continue-reading-button");
+
+
+    if (!section || !button) return;
+
+
+    let progress = null;
+
+    try {
+
+        // même clé que celle utilisée dans surah.js
+        progress = JSON.parse(
+            localStorage.getItem("kihdih_quran_progress")
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Impossible de lire la position :",
+            error
+        );
+
+    }
+
+
+    const surah = Number(progress?.surah);
+    const ayah = Number(progress?.ayah);
+
+
+    // Rien d'enregistré : la carte reste cachée
+    if (
+        !Number.isInteger(surah) ||
+        surah < 1 ||
+        surah > 114 ||
+        !Number.isInteger(ayah) ||
+        ayah < 1
+    ) {
+
+        section.style.display = "none";
+
+        return;
+
+    }
+
+
+    if (info) {
+
+        info.textContent =
+            progress.surahName || `السورة ${surah}`;
+
+    }
+
+
+    const ayahElement =
+        document.getElementById("continue-reading-ayah");
+
+    if (ayahElement) {
+        ayahElement.textContent = ayah;
+    }
+
+
+    button.href =
+        `surah.html?surah=${surah}&ayah=${ayah}`;
+
+    section.style.display = "";
+
+}
+
+
+// "pageshow" met aussi la carte à jour après le bouton "retour"
+window.addEventListener(
+    "pageshow",
+    showContinueReading
+);
