@@ -1,0 +1,12 @@
+
+{
+  "name": "Kihdih",
+  "short_name": "Kihdih",
+  "description": "Une plateforme pour pratiquer et apprendre l'Islam.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f6ef",
+  "theme_color": "#174c3b"
+}

@@ -49,3 +49,22 @@ navLinks.forEach((link) => {
     );
 
 });
+
+
+// Mode hors ligne (même adresse que dans notifications.js)
+
+if ("serviceWorker" in navigator && window.isSecureContext) {
+
+    navigator.serviceWorker
+        .register(
+            "sw.js?api=" +
+            encodeURIComponent("https://kihdih-push.kihdih.workers.dev")
+        )
+        .catch((e) => console.warn(e));
+
+    navigator.serviceWorker.ready.then((registration) => {
+        registration.active.postMessage({ type: "download" });
+    });
+
+
+}

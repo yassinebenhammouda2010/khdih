@@ -9,6 +9,8 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/tilawat.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174c3b">
 </head>
 
 <body>
@@ -134,6 +136,14 @@
 
     <script src="js/tilawat.js"></script>
     <script src="js/menu.js"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Erreur Service Worker :", error));
+  });
+}
+</script>
 
 </body>
 

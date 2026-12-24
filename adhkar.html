@@ -21,6 +21,8 @@
         rel="stylesheet"
         href="css/adhkar.css"
     >
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174c3b">
 
 </head>
 
@@ -293,6 +295,14 @@
 
     <script src="js/adhkar.js"></script>
     <script src="js/menu.js"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Erreur Service Worker :", error));
+  });
+}
+</script>
 
 </body>
 

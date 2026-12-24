@@ -21,7 +21,8 @@
         rel="stylesheet"
         href="css/home.css"
     >
-
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174c3b">
 </head>
 
 
@@ -295,7 +296,6 @@
 <section
     class="home-section"
     id="continue-reading-section"
-    style="display: none;"
 >
     <div class="container">
 
@@ -305,26 +305,28 @@
             class="quick-card"
         >
 
-            <div class="quick-icon">
-                📍
+            <div class="quick-icon" id="continue-reading-icon">
+                📖
             </div>
 
             <div>
 
-                <h3>
-                    أكمل قراءة القرآن
+                <h3 id="continue-reading-title">
+                    ابدأ قراءة القرآن
                 </h3>
 
-                <p>
+                <p id="continue-reading-description">
+                    ابدأ رحلتك مع كتاب الله
+                </p>
+
+                <p id="continue-reading-details" style="display: none;">
                     <bdi id="continue-reading-info"></bdi>
                     — الآية <bdi id="continue-reading-ayah"></bdi>
                 </p>
 
             </div>
 
-            <span>
-                ←
-            </span>
+            <span>←</span>
 
         </a>
 
@@ -724,6 +726,14 @@
         }
 
     </script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Erreur Service Worker :", error));
+  });
+}
+</script>
 
 </body>
 
