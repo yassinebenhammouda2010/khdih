@@ -676,3 +676,149 @@
     }
 
 }
+
+
+/* =========================
+   FENÊTRE : OÙ COMMENCER
+========================= */
+
+.start-dialog {
+    width: min(92vw, 390px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    overflow: auto;
+    background-color: var(--white);
+    color: var(--text);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.3);
+}
+
+.start-dialog::backdrop {
+    background-color: rgba(10,30,22,0.6);
+}
+
+.start-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, var(--primary), #173f32);
+    color: #fff;
+    border-bottom: 3px solid var(--secondary);
+}
+
+.start-dialog-header h3 {
+    font-size: 21px;
+}
+
+.start-dialog button,
+.start-dialog select,
+.start-dialog input {
+    font: inherit;
+    cursor: pointer;
+}
+
+.start-dialog-close {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.14);
+    color: #fff;
+}
+
+.start-dialog-body {
+    padding: 22px;
+}
+
+.start-dialog-beginning {
+    width: 100%;
+    padding: 14px 16px;
+    text-align: right;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background-color: transparent;
+    color: var(--text);
+}
+
+.start-dialog-beginning:hover {
+    border-color: var(--secondary);
+}
+
+.start-dialog-beginning strong {
+    display: block;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.start-dialog-beginning span {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.start-dialog-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 14px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.start-dialog-divider::before,
+.start-dialog-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--border);
+}
+
+.start-dialog-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+.start-dialog-fields label {
+    min-width: 0;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.start-dialog-fields select,
+.start-dialog-fields input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.start-dialog-error {
+    min-height: 22px;
+    margin: 6px 0;
+    color: #b00020;
+    font-size: 14px;
+}
+
+.start-dialog-submit {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--secondary);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.start-dialog :focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+}

@@ -217,7 +217,13 @@ let currentSurahAyahs = [];
 
 const QURAN_PROGRESS_KEY = "kihdih_quran_progress";
 
+// L'avancement n'est enregistré que si la page est ouverte
+// par "ابدأ / أكمل قراءة القرآن" (suivi=1 dans l'adresse)
+const isReadingMode = params.get("suivi") === "1";
+
 function saveQuranProgress(ayahNumber) {
+    if (!isReadingMode) return;
+
     try {
         const progress = {
             surah: Number(surahNumber),
@@ -266,10 +272,21 @@ function restoreReadingProgress() {
 
     const savedProgress = getQuranProgress();
 
-    const ayahNumber =
+    let ayahNumber =
         Number.isInteger(requestedAyah) && requestedAyah > 0
             ? requestedAyah
             : savedProgress?.ayah;
+
+    // En mode lecture, la position enregistrée est plus récente que
+    // l'adresse (par exemple après avoir actualisé la page)
+    if (isReadingMode && savedProgress) {
+        ayahNumber = savedProgress.ayah;
+    }
+
+    // Nouvelle sourate en mode lecture : on commence au verset 1
+    if (isReadingMode && !ayahNumber) {
+        saveQuranProgress(1);
+    }
 
     if (!ayahNumber) return;
 
@@ -1792,8 +1809,12 @@ function goToSurah(number) {
         return;
     }
 
+    // Le suivi continue seulement vers la sourate suivante
+    const keepReading =
+        isReadingMode && number === surahNumber + 1;
+
     window.location.href =
-        `surah.html?surah=${number}`;
+        `surah.html?surah=${number}${keepReading ? "&suivi=1" : ""}`;
 }
 
 function updateSurahNavButtons() {

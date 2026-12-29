@@ -12,6 +12,8 @@
 
     <title>Kihdih | الأذكار</title>
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+
     <link
         rel="stylesheet"
         href="css/style.css"
@@ -53,7 +55,7 @@
             id="navbar"
         >
 
-            <a href="index.html" class="active">
+            <a href="index.html">
                     الرئيسية
                 </a>
 
@@ -69,7 +71,7 @@
                 <a href="tilawat.html">
     تلاوات مشهورة
 </a>
-                <a href="adhkar.html">
+                <a href="adhkar.html" class="active" aria-current="page">
                     الأذكار
                 </a>
 
@@ -163,6 +165,7 @@
                     <button
                         class="category-button active"
                         data-category="morning"
+                        aria-pressed="true"
                     >
                         🌅 أذكار الصباح
                     </button>
@@ -173,6 +176,7 @@
                     <button
                         class="category-button"
                         data-category="evening"
+                        aria-pressed="false"
                     >
                         🌙 أذكار المساء
                     </button>
@@ -183,6 +187,7 @@
                     <button
                         class="category-button"
                         data-category="afterPrayer"
+                        aria-pressed="false"
                     >
                         🕌 بعد الصلاة
                     </button>
@@ -193,8 +198,9 @@
                     <button
                         class="category-button"
                         data-category="sleep"
+                        aria-pressed="false"
                     >
-                        🌙 أذكار النوم
+                        🛏️ أذكار النوم
                     </button>
 
 
@@ -203,6 +209,7 @@
                     <button
                         class="category-button"
                         data-category="wakeup"
+                        aria-pressed="false"
                     >
                         ☀️ أذكار الاستيقاظ
                     </button>
@@ -213,6 +220,7 @@
                     <button
                         class="category-button"
                         data-category="home"
+                        aria-pressed="false"
                     >
                         🏠 أذكار المنزل
                     </button>
@@ -223,6 +231,7 @@
                     <button
                         class="category-button"
                         data-category="mosque"
+                        aria-pressed="false"
                     >
                         🕌 أذكار المسجد
                     </button>
@@ -233,6 +242,7 @@
                     <button
                         class="category-button"
                         data-category="food"
+                        aria-pressed="false"
                     >
                         🍽️ أذكار الطعام
                     </button>
@@ -243,6 +253,7 @@
                     <button
                         class="category-button"
                         data-category="travel"
+                        aria-pressed="false"
                     >
                         🚗 أذكار السفر
                     </button>
@@ -253,12 +264,16 @@
                     <button
                         class="category-button"
                         data-category="general"
+                        aria-pressed="false"
                     >
                         📿 أذكار عامة
                     </button>
 
 
                 </div>
+
+
+                <p id="adhkar-progress" class="adhkar-progress" role="status"></p>
 
 
                 <!-- ================= LISTE DES ADHKAR ================= -->
@@ -295,6 +310,7 @@
 
     <script src="js/adhkar.js"></script>
     <script src="js/menu.js"></script>
+    <script src="js/adhkar-extras.js"></script>
     <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

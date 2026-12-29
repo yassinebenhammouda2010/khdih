@@ -367,6 +367,109 @@ function requestHomeLocation() {
 requestHomeLocation();
 
 
+// ========================================
+// CHOISIR LE POINT DE DÉPART (première fois)
+// ========================================
+
+const SURAH_NAMES =
+    "الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس".split(",");
+
+const SURAH_AYAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+
+
+function openStartDialog() {
+
+    let dialog = document.getElementById("start-reading-dialog");
+
+    if (!dialog) {
+
+        dialog = document.createElement("dialog");
+        dialog.id = "start-reading-dialog";
+        dialog.dir = "rtl";
+        dialog.className = "start-dialog";
+        dialog.setAttribute("aria-labelledby", "start-dialog-title");
+
+        const options = SURAH_NAMES
+            .map((name, i) => `<option value="${i + 1}">${i + 1}. ${name}</option>`)
+            .join("");
+
+        dialog.innerHTML = `
+            <header class="start-dialog-header">
+                <h3 id="start-dialog-title">من أين تبدأ ختمتك؟</h3>
+                <button type="button" class="start-dialog-close" data-action="cancel" aria-label="إلغاء">×</button>
+            </header>
+
+            <div class="start-dialog-body">
+                <button type="button" class="start-dialog-beginning" data-action="beginning">
+                    <strong>من البداية</strong>
+                    <span>سورة الفاتحة، الآية 1</span>
+                </button>
+
+                <p class="start-dialog-divider">أو أكمل من حيث وصلت</p>
+
+                <div class="start-dialog-fields">
+                    <label>السورة
+                        <select>${options}</select>
+                    </label>
+                    <label>الآية
+                        <input type="number" inputmode="numeric" min="1" value="1">
+                    </label>
+                </div>
+
+                <p class="start-dialog-error" data-role="error" role="alert"></p>
+
+                <button type="button" class="start-dialog-submit" data-action="custom">ابدأ من هذا الموضع</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const select = dialog.querySelector("select");
+        const input = dialog.querySelector("input");
+        const error = dialog.querySelector('[data-role="error"]');
+
+        const start = (surah, ayah) => {
+            dialog.close();
+            window.location.href =
+                `surah.html?surah=${surah}&ayah=${ayah}&suivi=1`;
+        };
+
+        select.addEventListener("change", () => {
+            input.value = 1;
+            error.textContent = "";
+        });
+
+        dialog.addEventListener("click", event => {
+
+            const action = event.target.dataset.action;
+
+            if (action === "cancel") dialog.close();
+
+            if (action === "beginning") start(1, 1);
+
+            if (action === "custom") {
+
+                const surah = Number(select.value);
+                const ayah = Number(input.value);
+                const max = SURAH_AYAH_COUNTS[surah - 1];
+
+                if (!Number.isInteger(ayah) || ayah < 1 || ayah > max) {
+                    error.textContent = `أدخل رقم آية بين 1 و ${max}`;
+                    return;
+                }
+
+                start(surah, ayah);
+            }
+
+        });
+
+    }
+
+    dialog.showModal();
+
+}
+
+
 function showContinueReading() {
 
     const section = document.getElementById("continue-reading-section");
@@ -411,7 +514,8 @@ function showContinueReading() {
         ayah.textContent = ayahNumber;
         icon.textContent = "📍";
 
-        button.href = `surah.html?surah=${surah}&ayah=${ayahNumber}`;
+        button.href = `surah.html?surah=${surah}&ayah=${ayahNumber}&suivi=1`;
+        button.onclick = null;
 
     } else {
 
@@ -421,7 +525,11 @@ function showContinueReading() {
         details.style.display = "none";
         icon.textContent = "📖";
 
-        button.href = "quran.html";
+        button.href = "surah.html?surah=1&suivi=1";
+        button.onclick = event => {
+            event.preventDefault();
+            openStartDialog();
+        };
 
     }
 }
